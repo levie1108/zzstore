@@ -1,14 +1,73 @@
-/* CSS variables for JS inline styles if needed, but mostly using classes from index.css */
-.container {
-  width: 100%;
+.wrap { width: min(100% - 2rem, 840px); margin: auto; }
+header { background: white; border-bottom: 1px solid var(--line); }
+.bar, .brand, .title, .search, .filters, .summary, nav, .tools, .actions {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  flex-wrap: wrap;
 }
-
-@media (max-width: 640px) {
-  .container {
-    padding: 1rem !important;
-  }
-  
-  h1 {
-    font-size: 1.8rem !important;
-  }
+.bar { padding-block: 1rem; }
+.brand { margin-right: auto; font-size: 1.2rem; font-weight: 700; letter-spacing: -.04em; }
+main { padding: clamp(1.5rem, 5vw, 3.3rem) 0 5rem; }
+.title, .summary, nav { justify-content: space-between; }
+h1 { font-size: clamp(2rem, 5vw, 2.7rem); letter-spacing: -.045em; line-height: 1.12; }
+.search, ul, section {
+  border: 1px solid var(--line);
+  background: white;
+  border-radius: 19px;
+  box-shadow: 0 3px 9px #1c423408;
+}
+.search { margin: 1.4rem 0 .85rem; padding: 4px .45rem 4px 1rem; color: var(--muted); flex-wrap: nowrap; }
+.search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px #00664c26; }
+.search input { flex: 1; border: none; outline: none; padding-inline: 0; color: #172521; font-size: 1.06rem; }
+.search input::placeholder { color: var(--muted); }
+.search button { border: none; font-size: 1.35rem; padding: 0; width: 46px; }
+.filters > * { max-width: 100%; }
+.filters button { margin-left: auto; }
+.summary { margin-top: 1.1rem; min-height: 52px; }
+.summary h2 { font-size: .95rem; font-weight: 600; color: var(--muted); scroll-margin-top: 12px; }
+.summary button { background: transparent; border: none; }
+section { padding: 2rem 1rem; text-align: center; color: var(--muted); }
+ul { padding: 0; }
+li {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) minmax(0,auto) auto;
+  align-items: center;
+  gap: .8rem;
+  padding: 1.05rem 1.1rem 1.05rem .7rem;
+}
+li + li { border-top: 1px solid #e7ebe9; }
+li .star { border: none; background: transparent; width: 46px; padding: 0; color: #778681; }
+li .star[aria-pressed=true] { color: #ac6800; background: #fff6dc; }
+h3 { font-size: 1.1rem; font-weight: 600; letter-spacing: -.02em; }
+small { display: block; color: var(--muted); margin-top: .15rem; font-size: .88rem; }
+.amount { text-align: right; max-width: 11rem; }
+strong { font-size: 1.22rem; color: var(--accent); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+nav { margin-top: 1rem; font-size: .93rem; }
+dialog { width: min(100% - 2rem, 440px); padding: 1.5rem; border-radius: 24px; border: 0; color: inherit; }
+dialog::backdrop { background: #0b231e66; backdrop-filter: blur(5px); }
+body:has(dialog[open]) { overflow: hidden; }
+dialog h2 { margin-bottom: 1rem; letter-spacing: -.03em; }
+.fields { display: grid; gap: .9rem; }
+label { display: grid; gap: .35rem; font-weight: 600; min-width: 0; }
+label :is(input, select) { width: 100%; font-weight: 400; }
+.actions { margin-top: 1.4rem; }
+.actions button { flex: 1 1 auto; }
+.actions .danger { color: white; background: var(--danger); }
+.notice { position: fixed; bottom: 1.2rem; left: 50%; transform: translateX(-50%); padding: .85rem 1.3rem; border-radius: 15px; background: #172521; color: white; width: max-content; max-width: 90%; }
+@media (max-width: 720px) {
+  li { grid-template-columns: auto minmax(0,1fr) minmax(0,auto); padding: .9rem .8rem .9rem .2rem; gap: .45rem; }
+  .amount { max-width: 33vw; }
+  .tools { grid-column: 2 / -1; justify-content: end; }
+  .filters > * { flex: 1 1 8rem; padding-inline: .5rem; }
+  .bar { gap: .35rem; }
+  .bar button { padding-inline: .6rem; }
+  .brand { font-size: 1.05rem; gap: .4rem; }
+  .brand img { width: 32px; height: 32px; }
+  .search input { font-size: 1rem; }
+}
+@media (max-width: 359px) {
+  .wrap { width: calc(100% - 1.25rem); }
+  .brand img { display: none; }
+  nav button { padding-inline: .5rem; }
 }
